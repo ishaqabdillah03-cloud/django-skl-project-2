@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Hapus Siswa
+{% endblock %}
+
+{% block content %}
+
+<div class="max-w-lg">
+
+    <h1 class="text-3xl font-bold text-red-600">
+        Hapus Data Siswa
+    </h1>
+
+    <p class="mt-3 text-slate-600">
+        Apakah Anda yakin ingin menghapus data berikut?
+    </p>
+
+    <div class="mt-6 p-4 rounded-lg border border-slate-200 bg-slate-50">
+
+        <p>
+            <span class="font-semibold">ID:</span>
+            {{ data.id }}
+        </p>
+
+        <p>
+            <span class="font-semibold">Nama:</span>
+            {{ data.nama }}
+        </p>
+
+        <p>
+            <span class="font-semibold">Umur:</span>
+            {{ data.umur }}
+        </p>
+
+    </div>
+
+    <form method="post" class="mt-6 flex gap-3">
+
+        {% csrf_token %}
+
+        <button
+            type="submit"
+            class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
+        >
+            Ya, Hapus
+        </button>
+
+        <a
+            href="{% url 'siswa_list' %}"
+            class="px-4 py-2 bg-slate-200 rounded-lg hover:bg-slate-300"
+        >
+            Batal
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}
